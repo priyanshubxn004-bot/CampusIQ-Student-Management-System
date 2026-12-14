@@ -1,0 +1,11 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student form · CampusIQ</title><link rel="stylesheet" href="/css/app.css"></head><body>
+<aside class="sidebar"><a class="brand" href="/"><span class="brand-mark small">C</span> Campus<span>IQ</span></a><p class="nav-label">WORKSPACE</p><a class="nav" href="/">◫ &nbsp; Overview</a><a class="nav active" href="/students">♙ &nbsp; Students</a><a class="nav" href="/academics">▤ &nbsp; Academics</a><a class="nav" href="/analytics">◷ &nbsp; Insights & audit</a></aside>
+<main class="main narrow"><header class="topbar"><div><p class="eyebrow">STUDENT DIRECTORY</p><h1 th:text="${editing?'Edit student':'Add a student'}">Add a student</h1><p class="muted">Keep academic records accurate and up to date.</p></div><a class="btn secondary" href="/students">← Back</a></header><div class="alert" th:if="${error}" th:text="${error}"></div><form class="panel form-panel" th:action="${editing?'/students/'+student.id:'/students'}" method="post"><div class="form-grid">
+<label>Roll number *<input name="rollNo" th:value="${student.rollNo}" required maxlength="30" placeholder="e.g. 25MCA001"></label>
+<label>Full name *<input name="fullName" th:value="${student.fullName}" required minlength="2" maxlength="120"></label>
+<label>Email address *<input type="email" name="email" th:value="${student.email}" required maxlength="150"></label>
+<label>Department *<input name="department" th:value="${student.department}" required maxlength="100" placeholder="Computer Applications"></label>
+<label>Semester *<input type="number" name="semester" th:value="${student.semester}" min="1" max="12" required></label>
+<label>Phone<input name="phone" th:value="${student.phone}" maxlength="20"></label>
+<label th:if="${editing}">Status<select name="status"><option value="ACTIVE" th:selected="${student.status=='ACTIVE'}">Active</option><option value="INACTIVE" th:selected="${student.status=='INACTIVE'}">Inactive</option></select></label>
+</div><div class="form-actions"><a class="btn secondary" href="/students">Cancel</a><button class="btn primary" th:text="${editing?'Save changes':'Create student'}">Create student</button></div></form><footer>Fields marked * are required.</footer></main></body></html>
